@@ -55,14 +55,31 @@ pip install tqdm unidecode inflect matplotlib nltk sounddevice soundfile
    76  which llvm-config
 LLVM_CONFIG=/usr/bin/llvm-config pip install llvmlite==0.32
  history
-   82  pip install librosa
-   83  pip install librosa==0.6.2
-   84  pip install numpy==1.16.1 numba
    85  pip install numpy==1.16.1
-   86  pip install librosa==0.6.2
    88  sudo apt-get install gfortran
 
    94  LLVM_CONFIG=/usr/bin/llvm-config pip install librosa==0.4
+
+ugh weird error ```tensorflow.python.framework.errors_impl.InvalidArgumentError: Invalid name: 
+An op that loads optimization parameters into HBM for embedding. Must be
+preceded by a ConfigureTPUEmbeddingHost op that sets up the correct
+embedding table configuration. For example, this op is used to install
+parameters that are loaded from a checkpoint before a training loop is
+executed.```
+
+try with python2
+
+  156  sudo pip install virtualenv
+  157  virtualenv env2
+  159  source env2/bin/activate
+  160  python --version
+  161  pip install tensorflow==1.13.1
+
+  164  pip install matplotlib nltk sounddevice soundfile
+
+  169  LLVM_CONFIG=/usr/bin/llvm-config pip install librosa==0.4
+
+nope
 
 # 22 Nov 2020
 
