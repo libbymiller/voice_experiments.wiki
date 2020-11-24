@@ -1,3 +1,69 @@
+# 24 Nov 2020
+
+Burned a 32G SD card with Buster, added ssh and wpa_supplicant, renamed it `dc-tts`.
+
+Install miniconda https://stackoverflow.com/questions/39371772/how-to-install-anaconda-on-raspberry-pi-3-model-b
+    4  wget http://repo.continuum.io/miniconda/Miniconda3-latest-Linux-armv7l.sh
+    5  sudo md5sum Miniconda3-latest-Linux-armv7l.sh
+    6  sudo /bin/bash Miniconda3-latest-Linux-armv7l.sh
+    7  sudo nano /home/pi/.bashrc
+    8  exit
+    9  conda
+but
+` No packages found in current linux-armv7l channels matching: tensorflow ==1.13.1`
+
+which python
+/home/pi/miniconda3/bin/python
+pi@dc-tts:~ $ python --version
+Python 3.4.3 :: Continuum Analytics, Inc.
+
+pip3 --version
+pip 18.1 from /usr/lib/python3/dist-packages/pip (python 3.7)
+
+pip3  install tensorflow==1.13.1
+
+...hmm
+
+which python
+/usr/bin/python
+pi@dc-tts:~ $ python --version
+Python 2.7.16
+pi@dc-tts:~ $ python3 --version
+Python 3.7.3
+
+llvmlite fails on 3.7
+so use conda to install python 3.6
+
+   11  conda config --add channels rpi
+   12  conda install python=3.6
+
+   39  conda create -n py36 python=3.6 pip
+   40  source activate py36
+   44  sudo apt-get install libatlas-base-dev
+
+   57  sudo ln -s /usr/include/locale.h /usr/include/xlocale.h
+   58  pip install numpy==1.12
+   60  sudo apt install python3-h5py
+   62  sudo apt install libhdf5-dev
+   63  pip install tensorflow==1.13.1
+
+pip install tqdm unidecode inflect matplotlib nltk sounddevice soundfile 
+
+# check cmpatibility https://raspberrypi.stackexchange.com/questions/111697/unable-to-pip-install-librosa-in-raspberry-pi-3-model-b-raspbian-stretch
+
+   75  sudo apt install llvm
+   76  which llvm-config
+LLVM_CONFIG=/usr/bin/llvm-config pip install llvmlite==0.32
+ history
+   82  pip install librosa
+   83  pip install librosa==0.6.2
+   84  pip install numpy==1.16.1 numba
+   85  pip install numpy==1.16.1
+   86  pip install librosa==0.6.2
+   88  sudo apt-get install gfortran
+
+   94  LLVM_CONFIG=/usr/bin/llvm-config pip install librosa==0.4
+
 # 22 Nov 2020
 
 [dc_tts](https://github.com/Kyubyong/dc_tts) is tf 1.3 / python2 code to generate audio samples based on a specific voice. I've had mine made via work (who are posting about the project soon). I want to make it small enough to work on a pi 4 and work in real time. I doubt it's possible but... 
@@ -29,7 +95,7 @@ Would need to retrain my model, guess I'll have to anyway?
 
 [QHHPack on pi4](https://github.com/pytorch/QNNPACK/issues/71)
 
-### what is the bottleneck?
+## What is the bottleneck?
 
 Test it [like this](http://web.archive.org/web/20101028025942/https://anchor.com.au/hosting/development/HuntingThePerformanceWumpus) on a pi?
 
@@ -38,6 +104,7 @@ Test it [like this](http://web.archive.org/web/20101028025942/https://anchor.com
 1. get it working on laptop / find the instructions
 2. get it working on the pi as-is
 3. find the problem on the pi
+
 Next steps
  - read through the instructions
  - rebuilding in pytorch
