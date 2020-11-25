@@ -1,3 +1,26 @@
+# 25 Nov 2020
+
+start again! this time with better power supply
+
+https://makingathingaday.tumblr.com/image/189974810326 looks like conda and python 3.6
+
+Install miniconda https://stackoverflow.com/questions/39371772/how-to-install-anaconda-on-raspberry-pi-3-model-b
+    4  wget http://repo.continuum.io/miniconda/Miniconda3-latest-Linux-armv7l.sh
+    5  sudo md5sum Miniconda3-latest-Linux-armv7l.sh
+    6  sudo /bin/bash Miniconda3-latest-Linux-armv7l.sh
+    8  sudo nano /home/pi/.bashrc
+    9  source /home/pi/.bashrc
+   10  conda
+   11  conda config --add channels rpi
+   12  conda install python=3.6
+
+   39  conda create -n py36 python=3.6 pip
+   40  source activate py36
+
+argh
+
+try this instead: https://qengineering.eu/install-tensorflow-1.15.2-on-raspberry-pi-4.html
+
 # 24 Nov 2020
 
 Burned a 32G SD card with Buster, added ssh and wpa_supplicant, renamed it `dc-tts`.
