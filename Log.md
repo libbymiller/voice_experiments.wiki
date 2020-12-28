@@ -62,6 +62,7 @@ start again! this time with better power supply
 https://makingathingaday.tumblr.com/image/189974810326 looks like conda and python 3.6
 
 Install miniconda https://stackoverflow.com/questions/39371772/how-to-install-anaconda-on-raspberry-pi-3-model-b
+```
     4  wget http://repo.continuum.io/miniconda/Miniconda3-latest-Linux-armv7l.sh
     5  sudo md5sum Miniconda3-latest-Linux-armv7l.sh
     6  sudo /bin/bash Miniconda3-latest-Linux-armv7l.sh
@@ -73,7 +74,7 @@ Install miniconda https://stackoverflow.com/questions/39371772/how-to-install-an
 
    39  conda create -n py36 python=3.6 pip
    40  source activate py36
-
+```
 argh
 
 try this instead: https://qengineering.eu/install-tensorflow-1.15.2-on-raspberry-pi-4.html
@@ -83,34 +84,35 @@ try this instead: https://qengineering.eu/install-tensorflow-1.15.2-on-raspberry
 Burned a 32G SD card with Buster, added ssh and wpa_supplicant, renamed it `dc-tts`.
 
 Install miniconda https://stackoverflow.com/questions/39371772/how-to-install-anaconda-on-raspberry-pi-3-model-b
-    4  wget http://repo.continuum.io/miniconda/Miniconda3-latest-Linux-armv7l.sh
+
+```    4  wget http://repo.continuum.io/miniconda/Miniconda3-latest-Linux-armv7l.sh
     5  sudo md5sum Miniconda3-latest-Linux-armv7l.sh
     6  sudo /bin/bash Miniconda3-latest-Linux-armv7l.sh
     7  sudo nano /home/pi/.bashrc
     8  exit
     9  conda
+```
 but
 ` No packages found in current linux-armv7l channels matching: tensorflow ==1.13.1`
 
+```
 which python
 /home/pi/miniconda3/bin/python
 pi@dc-tts:~ $ python --version
 Python 3.4.3 :: Continuum Analytics, Inc.
-
 pip3 --version
 pip 18.1 from /usr/lib/python3/dist-packages/pip (python 3.7)
-
 pip3  install tensorflow==1.13.1
-
+```
 ...hmm
 
+```
 which python
 /usr/bin/python
 pi@dc-tts:~ $ python --version
 Python 2.7.16
 pi@dc-tts:~ $ python3 --version
 Python 3.7.3
-
 llvmlite fails on 3.7
 so use conda to install python 3.6
 
@@ -128,9 +130,9 @@ so use conda to install python 3.6
    63  pip install tensorflow==1.13.1
 
 pip install tqdm unidecode inflect matplotlib nltk sounddevice soundfile 
-
-# check cmpatibility https://raspberrypi.stackexchange.com/questions/111697/unable-to-pip-install-librosa-in-raspberry-pi-3-model-b-raspbian-stretch
-
+```
+check compatibility https://raspberrypi.stackexchange.com/questions/111697/unable-to-pip-install-librosa-in-raspberry-pi-3-model-b-raspbian-stretch
+```
    75  sudo apt install llvm
    76  which llvm-config
 LLVM_CONFIG=/usr/bin/llvm-config pip install llvmlite==0.32
@@ -139,7 +141,7 @@ LLVM_CONFIG=/usr/bin/llvm-config pip install llvmlite==0.32
    88  sudo apt-get install gfortran
 
    94  LLVM_CONFIG=/usr/bin/llvm-config pip install librosa==0.4
-
+```
 ugh weird error ```tensorflow.python.framework.errors_impl.InvalidArgumentError: Invalid name: 
 An op that loads optimization parameters into HBM for embedding. Must be
 preceded by a ConfigureTPUEmbeddingHost op that sets up the correct
@@ -148,7 +150,7 @@ parameters that are loaded from a checkpoint before a training loop is
 executed.```
 
 try with python2
-
+```
   156  sudo pip install virtualenv
   157  virtualenv env2
   159  source env2/bin/activate
@@ -158,7 +160,7 @@ try with python2
   164  pip install matplotlib nltk sounddevice soundfile
 
   169  LLVM_CONFIG=/usr/bin/llvm-config pip install librosa==0.4
-
+```
 nope
 
 # 22 Nov 2020
