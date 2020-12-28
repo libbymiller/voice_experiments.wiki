@@ -15,6 +15,14 @@ Not sure what the best tack is next.
 3. try and get pytorch version of dc_tts running https://github.com/tugstugi/pytorch-dc-tts
 4. remind myself of how the current version works in case they've done any updates to it https://voicestudy.api.bbc.co.uk/learn
 
+[later]
+
+Read through https://voicestudy.api.bbc.co.uk/learn and compared their work and https://github.com/tugstugi/pytorch-dc-tts - seem similar though I would have to train the general model if using the pytorch version, as the symbols the bbc version uses are different to the usual ones from the LJ speech dataset used https://github.com/bbc/bbcrd-synth-study/blob/master/dataset/README.md .
+
+Read https://jacobgil.github.io/deeplearning/pruning-deep-learning which is interesting - example of pytorch code that prunes lowest-performing CNN layers. According to him it's best done during training, not afterwards.
+
+Occurred to me while walking that I need to check if pruning even makes sense for dc_tts type models.
+
 # 25 Nov 2020
 
 start again! this time with better power supply
