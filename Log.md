@@ -47,7 +47,7 @@ There's a good classification of the high level algorithm types used, e.g. struc
 Some good graphs too - Global weight methods ("Global Magnitude Pruning - prunes the weights with
 the lowest absolute value anywhere in the network.") looks the best (maybe, but it depends on the architecture :-)
 
-Repo looks good too: https://github.com/JJGO/shrinkbench
+Repo looks good too: https://github.com/JJGO/shrinkbench (though I don't know how I'd add another model)
 
 Accuracy for our purposes will be by ear.
 
