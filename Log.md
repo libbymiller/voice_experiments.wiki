@@ -25,6 +25,32 @@ Occurred to me while walking that I need to check if pruning even makes sense fo
 
 Read the dc_tts paper https://arxiv.org/pdf/1710.08969.pdf - it is CNN-based, so perhaps CNN-based pruning will work? and evaluation is by "mean opinion scores (MOS) of both methods by crowdsourcing on Amazon Mechanical Turk using crowdMOS toolkit".
 
+Read https://github.com/lgalke/torch-pruning
+seems to implement (some of?) https://neuralmagic.com/blog/pruning-gmp/ - or just https://www.ra.cs.uni-tuebingen.de/SNNS/UserManual/node249.html
+Looks easyish to do. need to retrain too.
+
+https://github.com/VainF/Torch-Pruning
+this is based on a paper https://arxiv.org/pdf/1608.08710.pdf
+removes filters not just weights
+includes validation steps
+more complex
+some retraining needed
+
+Here's some theory (from '95): https://www.ra.cs.uni-tuebingen.de/SNNS/UserManual/node246.html
+
+Here's a recent (Mar 2020) pruning lit review: https://arxiv.org/pdf/2003.03033.pdf
+
+There's a good classification of the high level algorithm types used, e.g. structured (grouped)/ unstructured (each thing separately).
+
+"To quantify efficiency, most papers report at least one of two metrics. The first is the number of multiply-adds (often referred to as FLOPs) required to perform inference with the pruned network.  The second is the fraction of parameters pruned. To measure quality, nearly all papers report changes in Top-1 or Top-5 image classification accuracy"
+
+Some good graphs too - Global weight methods ("Global Magnitude Pruning - prunes the weights with
+the lowest absolute value anywhere in the network.") looks the best (maybe, but it depends on the architecture :-)
+
+Repo looks good too: https://github.com/JJGO/shrinkbench
+
+Accuracy for our purposes will be by ear.
+
 # 25 Nov 2020
 
 start again! this time with better power supply
