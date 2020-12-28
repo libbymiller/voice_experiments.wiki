@@ -21,7 +21,7 @@ Read through https://voicestudy.api.bbc.co.uk/learn and compared their work and 
 
 Read https://jacobgil.github.io/deeplearning/pruning-deep-learning which is interesting - example of pytorch code that prunes lowest-performing CNN layers. According to him it's best done during training, not afterwards.
 
-Occurred to me while walking that I need to check if pruning even makes sense for dc_tts type models.
+Occurred to me while walking that I need to check if pruning even makes sense for dc_tts type models. Also I simply don't have a measure of accuracy in this case. Do BBC?
 
 # 25 Nov 2020
 
