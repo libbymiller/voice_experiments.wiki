@@ -1,3 +1,20 @@
+# 28 Dec 2020
+
+Gave up on the pi for now and took a different tack - could I prune and run a model that was already working?
+
+I tried a couple of things but it's basically inconclusive. Weights thresholding seemed to improve inference speed while only reducing average accuracy from 54% to 48% - however for specific classifications the drop in accuracy was quite high. I've no idea if this really matters.
+
+A few notes: 
+ * I was pruning a classification model which in retrospect perhaps isn't the right sort of thing
+ * I still don't know if the constraint is at the CPU level or elsewhere
+ * bit tricky this innit
+
+Not sure what the best tack is next.
+1. spend more time investigating the circumstances of low accuracy in this model
+2. read more about pruning
+3. try and get pytorch version of dc_tts running https://github.com/tugstugi/pytorch-dc-tts
+4. remind myself of how the current version works in case they've done any updates to it https://voicestudy.api.bbc.co.uk/learn
+
 # 25 Nov 2020
 
 start again! this time with better power supply
