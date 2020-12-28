@@ -23,6 +23,8 @@ Read https://jacobgil.github.io/deeplearning/pruning-deep-learning which is inte
 
 Occurred to me while walking that I need to check if pruning even makes sense for dc_tts type models. Also I simply don't have a measure of accuracy in this case. Do BBC?
 
+Read the dc_tts paper https://arxiv.org/pdf/1710.08969.pdf - it is CNN-based, so perhaps CNN-based pruning will work? and evaluation is by "mean opinion scores (MOS) of both methods by crowdsourcing on Amazon Mechanical Turk using crowdMOS toolkit".
+
 # 25 Nov 2020
 
 start again! this time with better power supply
