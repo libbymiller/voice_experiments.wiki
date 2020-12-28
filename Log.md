@@ -51,6 +51,10 @@ Repo looks good too: https://github.com/JJGO/shrinkbench (though I don't know ho
 
 Accuracy for our purposes will be by ear.
 
+Not sure what to do next. Maybe
+1. try pi4 with older os and see if I can get it working
+2. try https://github.com/JJGO/shrinkbench just on laptop. maybe with the birds model, as it's simple-ish 
+
 # 25 Nov 2020
 
 start again! this time with better power supply
